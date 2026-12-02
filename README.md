@@ -86,6 +86,21 @@ Building needs the macOS 26 SDK (Xcode 26, Swift 6.2). The Swift bridge deploys 
 
 The macOS 27 additions (`AssetPackManager.manifest`, language resolution and localized lookups, `AssetPack.language`, and set-based `ensureLocalAvailability`) aren't wrapped yet.
 
+Build a macOS binary that uses this crate with a deployment target of macOS 13.0 or later. The
+Swift bridge uses Swift concurrency. Rust builds binaries for macOS 11.0 on Apple silicon and for
+macOS 10.12 on `x86_64` by default. With these targets, the binary loads the Swift runtime
+through `@rpath` and stops at launch with an error such as
+`Library not loaded: @rpath/libswift_Concurrency.dylib`. Set `MACOSX_DEPLOYMENT_TARGET=13.0` in
+the environment, or set it for the project in `.cargo/config.toml`:
+
+```toml
+[env]
+MACOSX_DEPLOYMENT_TARGET = "13.0"
+```
+
+Cargo does not link the binary again when only this variable changes, so run `cargo clean`
+after you set it.
+
 ## Process requirements
 
 Background Assets terminates a process that breaks some of its rules instead of reporting an error. The crate checks these rules first and returns a `BackgroundAssetsError`:
