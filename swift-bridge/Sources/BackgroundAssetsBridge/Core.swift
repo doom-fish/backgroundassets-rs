@@ -461,8 +461,12 @@ func errorPayload(_ error: any Error) -> BridgeErrorPayload {
     }
 
     let nsError = error as NSError
-    let assetPackID =
-        (nsError.userInfo["BAAssetPackIdentifierErrorKey"] as? String)
+    let frameworkAssetPackID: String? = if #available(macOS 26.0, *) {
+        nsError.userInfo[__BAAssetPackIdentifierErrorKey] as? String
+    } else {
+        nil
+    }
+    let assetPackID = frameworkAssetPackID
         ?? (nsError.userInfo["assetPackID"] as? String)
         ?? (nsError.userInfo["assetPackIdentifier"] as? String)
     return BridgeErrorPayload(

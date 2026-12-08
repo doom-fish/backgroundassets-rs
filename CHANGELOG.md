@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Require doom-fish-utils 0.5.
 
+### Fixed
+
+- Managed asset-pack errors preserve the asset pack identifier from the framework's `NSError` user info key.
+
 ## [0.4.3] - 2026-12-02
 
 ### Fixed
