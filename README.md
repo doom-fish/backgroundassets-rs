@@ -7,7 +7,7 @@ Safe Rust bindings for Apple's `BackgroundAssets` framework — on-demand asset 
 ## Quick start
 
 ```toml
-backgroundassets = { version = "0.4", features = ["async"] }
+backgroundassets = { version = "0.5", features = ["async"] }
 ```
 
 ```rust,no_run
